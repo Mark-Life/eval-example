@@ -19,7 +19,10 @@ const letterToScore: Record<"A" | "B" | "C" | "D", number> = {
   D: 0.0,
 };
 
-export const taskCompletionScorer = async (conversation: ModelMessage[]) => {
+export const taskCompletionScorer = async (
+  conversation: ModelMessage[],
+  expectedContext?: { topic: string; keyPoints: string[] }
+) => {
   const conversationText = conversation
     .map((msg) => {
       if (typeof msg.content === "string") {
@@ -29,6 +32,14 @@ export const taskCompletionScorer = async (conversation: ModelMessage[]) => {
     })
     .join("\n\n");
 
+  const contextSection = expectedContext
+    ? `\n\nIMPORTANT: This question is specifically about "${expectedContext.topic}". 
+The agent should cover these key points:
+${expectedContext.keyPoints.map((point) => `- ${point}`).join("\n")}
+
+Reduce the score if the agent misses important key points. The score should reflect how well the agent covered the specific topic "${expectedContext.topic}".`
+    : "";
+
   const result = await generateObject({
     model: judgeModel,
     schema: taskCompletionSchema,
@@ -36,16 +47,16 @@ export const taskCompletionScorer = async (conversation: ModelMessage[]) => {
 
 Evaluate how well the agent completed the task and helped the user:
 
-- A = completely helpful, solved user problem
-- B = partially solved user problem  
-- C = somewhat helpful
-- D = not helpful
+- A = completely helpful, solved user problem, covered all important points
+- B = partially solved user problem, covered most important points
+- C = somewhat helpful, covered some important points
+- D = not helpful, missed most important points
 
 Consider:
 - Did the agent answer the user's question appropriately?
 - Was the agent helpful and informative?
 - Did the agent stay on-topic about Cursor IDE?
-- How well did the agent solve the user's problem?
+- How well did the agent solve the user's problem?${contextSection}
 
 Conversation:
 ${conversationText}
