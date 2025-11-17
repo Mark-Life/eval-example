@@ -1,4 +1,5 @@
-import { google } from "@ai-sdk/google";
+// import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
 import {
   convertToModelMessages,
   type ModelMessage,
@@ -30,7 +31,7 @@ export const AIAgent = (
   messages: UIMessage[] | ModelMessage[],
   model?: LanguageModel
 ) => {
-  const agentModel = model ?? google("gemini-2.5-flash");
+  const agentModel = model ?? openai("gpt-5-nano");
 
   // convertToModelMessages only works with UIMessage[], ModelMessage[] is already in the right format
   const modelMessages =
