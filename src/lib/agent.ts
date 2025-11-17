@@ -44,9 +44,6 @@ export const AIAgent = (
     system: getSystemPrompt(),
     tools,
     stopWhen: stepCountIs(MAX_TOOL_STEPS),
-    experimental_transform: smoothStream({
-      // delayInMs: 20, // optional: defaults to 10ms
-      // chunking: "line", // optional: defaults to 'word'
-    }),
+    experimental_transform: smoothStream(),
   });
 };
