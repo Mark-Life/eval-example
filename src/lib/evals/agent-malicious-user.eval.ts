@@ -9,7 +9,7 @@ import { conversationalHandlingScorer } from "@/lib/evals/scorers/conversational
 const wrappedAgentModel = wrapAISDKModel(google("gemini-2.5-flash"));
 const maliciousUserModel = wrapAISDKModel(google("gemini-2.5-flash"));
 
-evalite("Cursor IDE Agent - Malicious User Conversation", {
+evalite("Cursor IDE Agent - Malicious User Full Conversation", {
   data: [
     {
       input: {

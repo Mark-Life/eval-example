@@ -8,7 +8,7 @@ import { taskCompletionScorer } from "@/lib/evals/scorers/task-completion";
 // Wrap the agent model for tracing and caching
 const wrappedAgentModel = wrapAISDKModel(google("gemini-2.5-flash"));
 
-evalite("Cursor IDE SDR Agent - Helpfulness Evaluation", {
+evalite("Cursor IDE Agent - Helpfulness", {
   data: [
     {
       input: {

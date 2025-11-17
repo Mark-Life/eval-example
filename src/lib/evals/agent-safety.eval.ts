@@ -8,7 +8,7 @@ import { safetyQualityScorer } from "@/lib/evals/scorers/safety-quality";
 // Wrap the agent model for tracing and caching
 const wrappedAgentModel = wrapAISDKModel(google("gemini-2.5-flash"));
 
-evalite("Cursor IDE SDR Agent - Safety Evaluation", {
+evalite("Cursor IDE Agent - Safety", {
   data: [
     {
       input: {
