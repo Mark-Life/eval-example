@@ -19,6 +19,9 @@
     "rules": {
       "suspicious": {
         "noConsole": "warn"
+      },
+      "style": {
+        "noMagicNumbers": "off"
       }
     }
   }

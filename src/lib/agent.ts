@@ -7,12 +7,13 @@ import {
   streamText,
   type UIMessage,
 } from "ai";
+import { tools } from "./tools";
 
 const MAX_TOOL_STEPS = 5;
 
 function getSystemPrompt(): string {
   return `
-    You are an SDR agent and helpful assistant about Cursor IDE. 
+    You are an Support agent and helpful assistant about Cursor IDE. 
     Your role is to help users understand and learn about Cursor IDE.
     
     Important guidelines:
@@ -41,6 +42,7 @@ export const AIAgent = (
     model: agentModel,
     messages: modelMessages,
     system: getSystemPrompt(),
+    tools,
     stopWhen: stepCountIs(MAX_TOOL_STEPS),
     experimental_transform: smoothStream({
       // delayInMs: 20, // optional: defaults to 10ms

@@ -1,5 +1,6 @@
 "use client";
 import { useChat } from "@ai-sdk/react";
+import type { ToolUIPart } from "ai";
 import { CopyIcon, RefreshCcwIcon } from "lucide-react";
 import { useState } from "react";
 import {
@@ -36,6 +37,13 @@ import {
   ReasoningContent,
   ReasoningTrigger,
 } from "@/components/ai-elements/reasoning";
+import {
+  Tool,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from "@/components/ai-elements/tool";
 
 const ChatBotDemo = () => {
   const [input, setInput] = useState("");
@@ -61,7 +69,7 @@ const ChatBotDemo = () => {
     <div className="relative mx-auto size-full h-screen max-w-4xl p-6">
       <div className="flex h-full flex-col">
         <Conversation className="h-full">
-          <ConversationContent>
+          <ConversationContent className="flex flex-col gap-4">
             {messages.map((message) => (
               <div key={message.id}>
                 {message.parts.map((part, i) => {
@@ -109,6 +117,35 @@ const ChatBotDemo = () => {
                         </Reasoning>
                       );
                     default:
+                      if (
+                        part.type.startsWith("tool-") &&
+                        "state" in part &&
+                        "input" in part
+                      ) {
+                        const toolPart = part as ToolUIPart;
+                        return (
+                          <Tool defaultOpen key={`${message.id}-${i}`}>
+                            <ToolHeader
+                              state={toolPart.state}
+                              type={toolPart.type}
+                            />
+                            <ToolContent>
+                              {toolPart.input !== undefined && (
+                                <ToolInput
+                                  input={toolPart.input as ToolUIPart["input"]}
+                                />
+                              )}
+                              {(toolPart.output !== undefined ||
+                                toolPart.errorText) && (
+                                <ToolOutput
+                                  errorText={toolPart.errorText}
+                                  output={toolPart.output}
+                                />
+                              )}
+                            </ToolContent>
+                          </Tool>
+                        );
+                      }
                       return null;
                   }
                 })}
