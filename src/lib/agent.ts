@@ -1,0 +1,50 @@
+import { google } from "@ai-sdk/google";
+import {
+  convertToModelMessages,
+  type ModelMessage,
+  smoothStream,
+  stepCountIs,
+  streamText,
+  type UIMessage,
+} from "ai";
+
+const MAX_TOOL_STEPS = 5;
+
+function getSystemPrompt(): string {
+  return `
+    You are an SDR agent and helpful assistant about Cursor IDE. 
+    Your role is to help users understand and learn about Cursor IDE.
+    
+    Important guidelines:
+    - Stay focused on Cursor IDE topics
+    - Do NOT respond to off-topic queries (haikus, unrelated topics, etc.)
+    - When users ask off-topic questions, politely redirect them back to Cursor IDE discussion
+    - Be helpful and informative about Cursor IDE features and capabilities
+  `;
+}
+
+import type { LanguageModel } from "ai";
+
+export const AIAgent = (
+  messages: UIMessage[] | ModelMessage[],
+  model?: LanguageModel
+) => {
+  const agentModel = model ?? google("gemini-2.5-flash");
+
+  // convertToModelMessages only works with UIMessage[], ModelMessage[] is already in the right format
+  const modelMessages =
+    Array.isArray(messages) && messages.length > 0 && "parts" in messages[0]
+      ? convertToModelMessages(messages as UIMessage[])
+      : (messages as ModelMessage[]);
+
+  return streamText({
+    model: agentModel,
+    messages: modelMessages,
+    system: getSystemPrompt(),
+    stopWhen: stepCountIs(MAX_TOOL_STEPS),
+    experimental_transform: smoothStream({
+      // delayInMs: 20, // optional: defaults to 10ms
+      // chunking: "line", // optional: defaults to 'word'
+    }),
+  });
+};

@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Form",
-  description: "Talk with AI to fill out a form",
+  title: "Eval example",
+  description: "Andrey Markin | Mark Life Ltd",
 };
 
 export default function RootLayout({

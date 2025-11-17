@@ -1,16 +1,12 @@
-import type { z } from "zod";
-import type { FormDefinition } from "../utils/form-definition";
-import { createFillManyTool } from "./fill-many";
-import { submitFormTool } from "./submit-form";
-import { createUpdateFieldTool } from "./update-field";
+import { tool } from "ai";
+import { z } from "zod";
 
-export function createTools<T extends z.ZodObject<z.ZodRawShape>>(
-  formSchema: T,
-  formDefinition?: FormDefinition | null
-) {
-  return {
-    submitForm: submitFormTool,
-    updateField: createUpdateFieldTool(formSchema, formDefinition),
-    fillMany: createFillManyTool(formSchema, formDefinition),
-  };
-}
+export const tools = {
+  submitForm: tool({
+    description: "Submit the form",
+    inputSchema: z.object({
+      formId: z.string(),
+    }),
+    execute: async () => ({ success: true }),
+  }),
+};
