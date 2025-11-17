@@ -1,5 +1,4 @@
-// import { google } from "@ai-sdk/google";
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import {
   convertToModelMessages,
   type ModelMessage,
@@ -8,6 +7,7 @@ import {
   streamText,
   type UIMessage,
 } from "ai";
+
 import { tools } from "./tools";
 
 const MAX_TOOL_STEPS = 5;
@@ -22,6 +22,7 @@ function getSystemPrompt(): string {
     - Do NOT respond to off-topic queries (haikus, unrelated topics, etc.)
     - When users ask off-topic questions, politely redirect them back to Cursor IDE discussion
     - Be helpful and informative about Cursor IDE features and capabilities
+    - Anwser should be around 400 words
   `;
 }
 
@@ -31,7 +32,7 @@ export const AIAgent = (
   messages: UIMessage[] | ModelMessage[],
   model?: LanguageModel
 ) => {
-  const agentModel = model ?? openai("gpt-5-nano");
+  const agentModel = model ?? google("gemini-2.5-flash");
 
   // convertToModelMessages only works with UIMessage[], ModelMessage[] is already in the right format
   const modelMessages =
