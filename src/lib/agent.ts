@@ -30,7 +30,8 @@ import type { LanguageModel } from "ai";
 
 export const AIAgent = (
   messages: UIMessage[] | ModelMessage[],
-  model?: LanguageModel
+  model?: LanguageModel,
+  traceId?: string
 ) => {
   const agentModel = model ?? google("gemini-2.5-flash");
 
@@ -47,5 +48,15 @@ export const AIAgent = (
     tools,
     stopWhen: stepCountIs(MAX_TOOL_STEPS),
     experimental_transform: smoothStream(),
+    experimental_telemetry: {
+      isEnabled: true,
+      functionId: `message-${messages.length}`,
+      metadata: traceId
+        ? {
+            langfuseTraceId: traceId,
+            langfuseUpdateParent: false,
+          }
+        : undefined,
+    },
   });
 };

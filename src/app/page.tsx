@@ -2,7 +2,7 @@
 import { useChat } from "@ai-sdk/react";
 import type { ToolUIPart } from "ai";
 import { CopyIcon, RefreshCcwIcon } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Conversation,
   ConversationContent,
@@ -47,20 +47,25 @@ import {
 
 const ChatBotDemo = () => {
   const [input, setInput] = useState("");
+  const conversationIdRef = useRef<string>(crypto.randomUUID());
   const { messages, sendMessage, status, regenerate } = useChat();
+
   const handleSubmit = (message: PromptInputMessage) => {
     const hasText = Boolean(message.text);
     const hasAttachments = Boolean(message.files?.length);
     if (!(hasText || hasAttachments)) {
       return;
     }
+
     sendMessage(
       {
         text: message.text || "Sent with attachments",
         files: message.files,
       },
       {
-        body: {},
+        body: {
+          conversationId: conversationIdRef.current,
+        },
       }
     );
     setInput("");
